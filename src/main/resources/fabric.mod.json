@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "mgtclient",
+  "version": "0.5.0",
+  "name": "MGT CLIENT",
+  "environment": "client",
+  "mixins": ["mgtclient.mixins.json"],
+  "entrypoints": { "client": ["dev.mgt.MgtClient"] },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

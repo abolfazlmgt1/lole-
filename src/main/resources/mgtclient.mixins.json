@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "dev.mgt.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "GlowMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
