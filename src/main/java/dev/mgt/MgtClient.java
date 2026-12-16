@@ -4,28 +4,35 @@ package dev.mgt;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.EnumSet;
 import java.util.Set;
+
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+
 import org.lwjgl.glfw.GLFW;
 
 public class MgtClient implements ClientModInitializer {
 
     private final Set<Module> held = EnumSet.noneOf(Module.class);
+
     private boolean nightVisionAdded;
 
     @Override
     public void onInitializeClient() {
+
         Config.load();
 
         KeyMapping.Category category =
                 KeyMapping.Category.register(
-                        Identifier.fromNamespaceAndPath("mgtclient", "main")
+                        Identifier.fromNamespaceAndPath(
+                                "mgtclient", "main"
+                        )
                 );
 
         KeyMapping open = KeyBindingHelper.registerKeyBinding(
@@ -38,6 +45,7 @@ public class MgtClient implements ClientModInitializer {
         );
 
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+
             while (open.consumeClick()) {
                 if (mc.screen == null) {
                     mc.setScreen(new ClickGui());
@@ -50,13 +58,14 @@ public class MgtClient implements ClientModInitializer {
 
     private void tick(Minecraft mc) {
 
-        // Module keybinds
         for (Module m : Module.values()) {
 
             boolean down =
                     mc.screen == null
                     && m.key >= 0
-                    && InputConstants.isKeyDown(mc.getWindow(), m.key);
+                    && InputConstants.isKeyDown(
+                            mc.getWindow(), m.key
+                    );
 
             if (down && held.add(m)) {
                 m.enabled = !m.enabled;
@@ -73,7 +82,7 @@ public class MgtClient implements ClientModInitializer {
             return;
         }
 
-        // Normal sprint behavior in multiplayer and singleplayer
+        // Sprint
         if (Module.SPRINT.enabled
                 && mc.screen == null
                 && mc.options.keyUp.isDown()
@@ -85,10 +94,10 @@ public class MgtClient implements ClientModInitializer {
             player.setSprinting(true);
         }
 
-        // Client-side visual Fullbright
+        // Fullbright
         if (Module.FULLBRIGHT.enabled) {
 
-            if (nightVisionAdded || !player.hasEffect(MobEffects.NIGHT_VISION)) {
+            if (!player.hasEffect(MobEffects.NIGHT_VISION)) {
 
                 player.addEffect(
                         new MobEffectInstance(
